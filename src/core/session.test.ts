@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { buildResultSpec } from "./result";
 import {
   CICADA_DURATION_MS,
+  KEY_ERROR_TOP_LIMIT,
+  WORD_ERROR_WEIGHT_BOOST,
   errorRate,
   formatClock,
   formatDuration,
@@ -9,6 +11,7 @@ import {
   handleLetter,
   startSession,
   tick,
+  topKeyErrors,
   type SessionState,
 } from "./session";
 import { toEntry } from "./wordbank";
@@ -34,6 +37,14 @@ function typeText(state: SessionState, text: string, now = 0): SessionState {
 function makeError(state: SessionState, now = 0): SessionState {
   const errored = handleLetter(state, "x", now);
   return handleBackspace(errored, now);
+}
+
+function completeCurrent(state: SessionState, now = 0): SessionState {
+  let next = state;
+  for (const char of next.typing.letters.join("")) {
+    next = handleLetter(next, char, now);
+  }
+  return next;
 }
 
 describe("session start", () => {
@@ -166,6 +177,7 @@ describe("result spec", () => {
     expect(spec.elapsedText).toBe("1:50");
     expect(spec.subline).toContain("用时 1:50");
     expect(spec.stats.map((stat) => stat.value)).toEqual(["9", "1", "0", "0%"]);
+    expect(spec.keyErrors).toEqual([]);
   });
 
   it("summarizes a classic run", () => {
@@ -179,5 +191,89 @@ describe("result spec", () => {
     expect(spec.elapsedText).toBe("0:03");
     expect(spec.stats[2]?.value).toBe("3");
     expect(spec.errorRate).toBe(100);
+    expect(spec.keyErrors[0]?.expected).toBe("b");
+    expect(spec.keyErrors[0]?.typed).toBe("x");
+    expect(spec.keyErrors[0]?.count).toBe(3);
+  });
+});
+
+describe("key error statistics", () => {
+  it("counts expected-to-typed key pairs", () => {
+    let state = cicada(0);
+    state = handleLetter(state, "i", 0);
+    expect(state.keyErrors).toEqual([{ expected: "b", typed: "i", count: 1 }]);
+    state = handleBackspace(state, 1);
+    state = handleLetter(state, "i", 2);
+    state = handleBackspace(state, 3);
+    state = makeError(state, 4);
+
+    expect(topKeyErrors(state)).toEqual([
+      { expected: "b", typed: "i", count: 2 },
+      { expected: "b", typed: "x", count: 1 },
+    ]);
+  });
+
+  it("returns at most the top five pairs ordered by count", () => {
+    const bank = [
+      toEntry("编程", "bian cheng"),
+      toEntry("代码", "dai ma"),
+      toEntry("程序", "cheng xu"),
+      toEntry("函数", "han shu"),
+      toEntry("数组", "shu zu"),
+      toEntry("逻辑", "luo ji"),
+    ];
+    let state = startSession(bank, "cicada", 0, { shuffle: false });
+    for (let index = 0; index < bank.length; index += 1) {
+      state = handleLetter(state, "z", index);
+      state = handleBackspace(state, index);
+      if (index === 0) {
+        state = handleLetter(state, "z", index);
+        state = handleBackspace(state, index);
+      }
+      state = completeCurrent(state, index);
+    }
+
+    const top = topKeyErrors(state);
+    expect(top).toHaveLength(KEY_ERROR_TOP_LIMIT);
+    expect(top[0]).toEqual({ expected: "b", typed: "z", count: 2 });
+    expect(top.slice(1).map((stat) => stat.expected)).toEqual(["c", "d", "h", "l"]);
+  });
+});
+
+describe("mistake-weighted word selection", () => {
+  const bank = [
+    toEntry("编程", "bian cheng"),
+    toEntry("代码", "dai ma"),
+    toEntry("程序", "cheng xu"),
+  ];
+
+  function createRandom(): () => number {
+    let calls = 0;
+    return () => {
+      calls += 1;
+      return calls <= 2 ? 0 : 0.6;
+    };
+  }
+
+  it("raises the weight and appearance probability of a mistaken word", () => {
+    let state = startSession(bank, "cicada", 0, { random: createRandom() });
+    expect(state.typing.entry.word).toBe("代码");
+
+    state = makeError(state, 0);
+    expect(state.wordWeights[state.queueIndex]).toBe(1 + WORD_ERROR_WEIGHT_BOOST);
+
+    state = completeCurrent(state, 1);
+    expect(state.typing.entry.word).toBe("编程");
+    state = completeCurrent(state, 2);
+    expect(state.typing.entry.word).toBe("代码");
+  });
+
+  it("uses uniform weights when no mistakes were made", () => {
+    let state = startSession(bank, "cicada", 0, { random: createRandom() });
+    expect(state.typing.entry.word).toBe("代码");
+    state = completeCurrent(state, 1);
+    expect(state.typing.entry.word).toBe("编程");
+    state = completeCurrent(state, 2);
+    expect(state.typing.entry.word).toBe("程序");
   });
 });

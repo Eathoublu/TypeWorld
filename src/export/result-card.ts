@@ -1,7 +1,7 @@
 import type { ResultCardSpec } from "../types";
 
 const WIDTH = 1080;
-const HEIGHT = 1350;
+const HEIGHT = 1560;
 const INK = "#2b2b3c";
 const FONT_STACK =
   '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-rounded, system-ui, sans-serif';
@@ -162,12 +162,12 @@ function drawBackground(ctx: CanvasRenderingContext2D): void {
   ctx.fill();
   ctx.fillStyle = "#ffe9a8";
   ctx.beginPath();
-  ctx.arc(1010, 1240, 130, 0, Math.PI * 2);
+  ctx.arc(1010, 1450, 130, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
   star(ctx, 990, 120, 22, "#ff8a5c");
-  star(ctx, 120, 1230, 18, "#58c7f3");
+  star(ctx, 120, 1480, 18, "#58c7f3");
   star(ctx, 940, 1010, 14, "#ff8fb1");
 }
 
@@ -247,6 +247,28 @@ export function renderResultCard(spec: ResultCardSpec): HTMLCanvasElement {
   label(ctx, "用时", gridX + 34, barY + 46, 24, 700, "#55556a");
   label(ctx, spec.elapsedText, gridX + 34, barY + 90, 44, 800);
   label(ctx, `${spec.dateText} · 错误率 ${formatRate(spec.errorRate)}%`, gridX + cardW - 130, barY + 66, 24, 600, "#6b6b7b", "right");
+
+  const keyY = barY + barH + 26;
+  const keyW = cardW - 96;
+  const keyH = 292;
+  box(ctx, gridX, keyY, keyW, keyH, 32, "#fff7fb", 5);
+  label(ctx, "易错键位 Top5", gridX + 34, keyY + 52, 27, 800);
+  label(ctx, "应打 → 实际", gridX + keyW - 34, keyY + 50, 22, 600, "#8a8a99", "right");
+
+  if (spec.keyErrors.length === 0) {
+    label(ctx, "本局零失误，键位很稳！", gridX + keyW / 2, keyY + 168, 34, 800, "#6b6b7b", "center");
+  } else {
+    spec.keyErrors.slice(0, 5).forEach((stat, index) => {
+      const rowTop = keyY + 76 + index * 40;
+      label(ctx, String(index + 1), gridX + 46, rowTop + 26, 20, 800, "#9a9aab", "center");
+      box(ctx, gridX + 72, rowTop, 42, 32, 10, "#e6fbf0", 3);
+      label(ctx, stat.expected, gridX + 93, rowTop + 24, 22, 800, INK, "center");
+      label(ctx, "→", gridX + 132, rowTop + 24, 22, 700, "#8a8a99", "center");
+      box(ctx, gridX + 150, rowTop, 42, 32, 10, "#ffe0ea", 3);
+      label(ctx, stat.typed, gridX + 171, rowTop + 24, 22, 800, "#c4466c", "center");
+      label(ctx, `${stat.count} 次`, gridX + keyW - 34, rowTop + 24, 22, 700, "#55556a", "right");
+    });
+  }
 
   label(
     ctx,

@@ -947,6 +947,106 @@ button {
   color: var(--muted);
 }
 
+.key-error-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: #fff7fb;
+  box-shadow: 0 4px 0 rgba(43, 43, 60, 0.12);
+}
+
+.key-error-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.key-error-head strong {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.key-error-head span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.key-error-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.key-error-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.key-error-rank {
+  width: 18px;
+  flex: none;
+  text-align: center;
+  color: #9a9aab;
+  font-variant-numeric: tabular-nums;
+}
+
+.key-error-pair {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.key-error-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 24px;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  font: 800 13px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.key-error-key--expected {
+  background: #e6fbf0;
+  color: var(--ink);
+}
+
+.key-error-key--typed {
+  background: #ffe0ea;
+  color: #c4466c;
+}
+
+.key-error-arrow {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.key-error-count {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.key-error-empty {
+  margin: 4px 0 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
 .result-meta {
   display: flex;
   flex-wrap: wrap;

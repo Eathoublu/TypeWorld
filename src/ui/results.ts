@@ -17,6 +17,30 @@ function formatRate(rate: number): string {
   return Number.isInteger(rate) ? String(rate) : rate.toFixed(1);
 }
 
+function createKeyErrorPanel(spec: ResultCardSpec): HTMLElement {
+  const rows = spec.keyErrors.map((stat, index) =>
+    h("li", { class: "key-error-row" }, [
+      h("span", { class: "key-error-rank", text: String(index + 1) }),
+      h("span", { class: "key-error-pair" }, [
+        h("kbd", { class: "key-error-key key-error-key--expected", text: stat.expected }),
+        h("span", { class: "key-error-arrow", text: "→" }),
+        h("kbd", { class: "key-error-key key-error-key--typed", text: stat.typed }),
+      ]),
+      h("span", { class: "key-error-count", text: `${stat.count} 次` }),
+    ]),
+  );
+
+  return h("div", { class: "key-error-panel" }, [
+    h("div", { class: "key-error-head" }, [
+      h("strong", { text: "易错键位 Top5" }),
+      h("span", { text: "应打 → 实际" }),
+    ]),
+    rows.length > 0
+      ? h("ul", { class: "key-error-list" }, rows)
+      : h("p", { class: "key-error-empty", text: "本局零失误，键位很稳！" }),
+  ]);
+}
+
 export function createResultsView(options: ResultsViewOptions): HTMLElement {
   const { spec } = options;
 
@@ -42,6 +66,7 @@ export function createResultsView(options: ResultsViewOptions): HTMLElement {
     h("h2", { class: "result-headline", text: spec.headline }),
     h("p", { class: "result-subline", text: spec.subline }),
     h("div", { class: "result-stats" }, statCards),
+    createKeyErrorPanel(spec),
     h("div", { class: "result-meta" }, [
       h("span", { class: "result-time", text: `用时 ${spec.elapsedText}` }),
       h("span", { text: `${spec.dateText} · 错误率 ${formatRate(spec.errorRate)}%` }),

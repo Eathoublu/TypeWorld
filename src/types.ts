@@ -30,6 +30,12 @@ export interface SessionMetrics {
   errors: number;
 }
 
+export interface KeyErrorStat {
+  expected: string;
+  typed: string;
+  count: number;
+}
+
 export interface ResultCardStat {
   label: string;
   value: string;
@@ -42,6 +48,7 @@ export interface ResultCardSpec {
   headline: string;
   subline: string;
   stats: ResultCardStat[];
+  keyErrors: KeyErrorStat[];
   errorRate: number;
   dateText: string;
   elapsedText: string;

@@ -1,5 +1,5 @@
 import type { ResultCardSpec } from "../types";
-import { errorRate, formatDuration, type SessionState } from "./session";
+import { errorRate, formatDuration, topKeyErrors, type SessionState } from "./session";
 
 function headline(state: SessionState, rate: number): string {
   if (state.finishReason === "errors" && state.metrics.correctLetters < 15) {
@@ -40,6 +40,7 @@ export function buildResultSpec(state: SessionState): ResultCardSpec {
       { label: "失误次数", value: String(state.metrics.errors), hint: "次" },
       { label: "错误率", value: `${formatRate(rate)}%`, hint: "失误 / 总落键" },
     ],
+    keyErrors: topKeyErrors(state),
     errorRate: rate,
     dateText: new Date().toLocaleDateString("zh-CN", {
       year: "numeric",
