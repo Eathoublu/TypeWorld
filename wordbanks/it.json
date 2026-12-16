@@ -1,0 +1,646 @@
+[
+  {
+    "word": "编程",
+    "pinyin": "bian cheng"
+  },
+  {
+    "word": "代码",
+    "pinyin": "dai ma"
+  },
+  {
+    "word": "程序",
+    "pinyin": "cheng xu"
+  },
+  {
+    "word": "函数",
+    "pinyin": "han shu"
+  },
+  {
+    "word": "变量",
+    "pinyin": "bian liang"
+  },
+  {
+    "word": "数组",
+    "pinyin": "shu zu"
+  },
+  {
+    "word": "对象",
+    "pinyin": "dui xiang"
+  },
+  {
+    "word": "类库",
+    "pinyin": "lei ku"
+  },
+  {
+    "word": "接口",
+    "pinyin": "jie kou"
+  },
+  {
+    "word": "继承",
+    "pinyin": "ji cheng"
+  },
+  {
+    "word": "封装",
+    "pinyin": "feng zhuang"
+  },
+  {
+    "word": "多态",
+    "pinyin": "duo tai"
+  },
+  {
+    "word": "算法",
+    "pinyin": "suan fa"
+  },
+  {
+    "word": "数据结构",
+    "pinyin": "shu ju jie gou"
+  },
+  {
+    "word": "数据库",
+    "pinyin": "shu ju ku"
+  },
+  {
+    "word": "服务器",
+    "pinyin": "fu wu qi"
+  },
+  {
+    "word": "客户端",
+    "pinyin": "ke hu duan"
+  },
+  {
+    "word": "浏览器",
+    "pinyin": "liu lan qi"
+  },
+  {
+    "word": "编译器",
+    "pinyin": "bian yi qi"
+  },
+  {
+    "word": "调试",
+    "pinyin": "tiao shi"
+  },
+  {
+    "word": "部署",
+    "pinyin": "bu shu"
+  },
+  {
+    "word": "版本",
+    "pinyin": "ban ben"
+  },
+  {
+    "word": "仓库",
+    "pinyin": "cang ku"
+  },
+  {
+    "word": "分支",
+    "pinyin": "fen zhi"
+  },
+  {
+    "word": "合并",
+    "pinyin": "he bing"
+  },
+  {
+    "word": "提交",
+    "pinyin": "ti jiao"
+  },
+  {
+    "word": "回滚",
+    "pinyin": "hui gun"
+  },
+  {
+    "word": "缓存",
+    "pinyin": "huan cun"
+  },
+  {
+    "word": "内存",
+    "pinyin": "nei cun"
+  },
+  {
+    "word": "线程",
+    "pinyin": "xian cheng"
+  },
+  {
+    "word": "进程",
+    "pinyin": "jin cheng"
+  },
+  {
+    "word": "并发",
+    "pinyin": "bing fa"
+  },
+  {
+    "word": "异步",
+    "pinyin": "yi bu"
+  },
+  {
+    "word": "回调",
+    "pinyin": "hui diao"
+  },
+  {
+    "word": "请求",
+    "pinyin": "qing qiu"
+  },
+  {
+    "word": "响应",
+    "pinyin": "xiang ying"
+  },
+  {
+    "word": "网络",
+    "pinyin": "wang luo"
+  },
+  {
+    "word": "协议",
+    "pinyin": "xie yi"
+  },
+  {
+    "word": "端口",
+    "pinyin": "duan kou"
+  },
+  {
+    "word": "加密",
+    "pinyin": "jia mi"
+  },
+  {
+    "word": "解密",
+    "pinyin": "jie mi"
+  },
+  {
+    "word": "权限",
+    "pinyin": "quan xian"
+  },
+  {
+    "word": "登录",
+    "pinyin": "deng lu"
+  },
+  {
+    "word": "注册",
+    "pinyin": "zhu ce"
+  },
+  {
+    "word": "密码",
+    "pinyin": "mi ma"
+  },
+  {
+    "word": "用户",
+    "pinyin": "yong hu"
+  },
+  {
+    "word": "配置",
+    "pinyin": "pei zhi"
+  },
+  {
+    "word": "环境",
+    "pinyin": "huan jing"
+  },
+  {
+    "word": "日志",
+    "pinyin": "ri zhi"
+  },
+  {
+    "word": "监控",
+    "pinyin": "jian kong"
+  },
+  {
+    "word": "测试",
+    "pinyin": "ce shi"
+  },
+  {
+    "word": "重构",
+    "pinyin": "chong gou"
+  },
+  {
+    "word": "框架",
+    "pinyin": "kuang jia"
+  },
+  {
+    "word": "组件",
+    "pinyin": "zu jian"
+  },
+  {
+    "word": "模块",
+    "pinyin": "mo kuai"
+  },
+  {
+    "word": "依赖",
+    "pinyin": "yi lai"
+  },
+  {
+    "word": "打包",
+    "pinyin": "da bao"
+  },
+  {
+    "word": "运行",
+    "pinyin": "yun xing"
+  },
+  {
+    "word": "编译",
+    "pinyin": "bian yi"
+  },
+  {
+    "word": "错误",
+    "pinyin": "cuo wu"
+  },
+  {
+    "word": "异常",
+    "pinyin": "yi chang"
+  },
+  {
+    "word": "字段",
+    "pinyin": "zi duan"
+  },
+  {
+    "word": "查询",
+    "pinyin": "cha xun"
+  },
+  {
+    "word": "索引",
+    "pinyin": "suo yin"
+  },
+  {
+    "word": "事务",
+    "pinyin": "shi wu"
+  },
+  {
+    "word": "集群",
+    "pinyin": "ji qun"
+  },
+  {
+    "word": "容器",
+    "pinyin": "rong qi"
+  },
+  {
+    "word": "镜像",
+    "pinyin": "jing xiang"
+  },
+  {
+    "word": "云原生",
+    "pinyin": "yun yuan sheng"
+  },
+  {
+    "word": "数据",
+    "pinyin": "shu ju"
+  },
+  {
+    "word": "报表",
+    "pinyin": "bao biao"
+  },
+  {
+    "word": "图表",
+    "pinyin": "tu biao"
+  },
+  {
+    "word": "统计",
+    "pinyin": "tong ji"
+  },
+  {
+    "word": "分析",
+    "pinyin": "fen xi"
+  },
+  {
+    "word": "指标",
+    "pinyin": "zhi biao"
+  },
+  {
+    "word": "趋势",
+    "pinyin": "qu shi"
+  },
+  {
+    "word": "模型",
+    "pinyin": "mo xing"
+  },
+  {
+    "word": "训练",
+    "pinyin": "xun lian"
+  },
+  {
+    "word": "推理",
+    "pinyin": "tui li"
+  },
+  {
+    "word": "神经",
+    "pinyin": "shen jing"
+  },
+  {
+    "word": "梯度",
+    "pinyin": "ti du"
+  },
+  {
+    "word": "向量",
+    "pinyin": "xiang liang"
+  },
+  {
+    "word": "矩阵",
+    "pinyin": "ju zhen"
+  },
+  {
+    "word": "张量",
+    "pinyin": "zhang liang"
+  },
+  {
+    "word": "标签",
+    "pinyin": "biao qian"
+  },
+  {
+    "word": "样本",
+    "pinyin": "yang ben"
+  },
+  {
+    "word": "特征",
+    "pinyin": "te zheng"
+  },
+  {
+    "word": "分类",
+    "pinyin": "fen lei"
+  },
+  {
+    "word": "回归",
+    "pinyin": "hui gui"
+  },
+  {
+    "word": "聚类",
+    "pinyin": "ju lei"
+  },
+  {
+    "word": "预测",
+    "pinyin": "yu ce"
+  },
+  {
+    "word": "生成",
+    "pinyin": "sheng cheng"
+  },
+  {
+    "word": "对话",
+    "pinyin": "dui hua"
+  },
+  {
+    "word": "语音",
+    "pinyin": "yu yin"
+  },
+  {
+    "word": "图像",
+    "pinyin": "tu xiang"
+  },
+  {
+    "word": "视频",
+    "pinyin": "shi pin"
+  },
+  {
+    "word": "音频",
+    "pinyin": "yin pin"
+  },
+  {
+    "word": "识别",
+    "pinyin": "shi bie"
+  },
+  {
+    "word": "翻译",
+    "pinyin": "fan yi"
+  },
+  {
+    "word": "输入",
+    "pinyin": "shu ru"
+  },
+  {
+    "word": "键盘",
+    "pinyin": "jian pan"
+  },
+  {
+    "word": "打字",
+    "pinyin": "da zi"
+  },
+  {
+    "word": "速度",
+    "pinyin": "su du"
+  },
+  {
+    "word": "准确",
+    "pinyin": "zhun que"
+  },
+  {
+    "word": "练习",
+    "pinyin": "lian xi"
+  },
+  {
+    "word": "盲打",
+    "pinyin": "mang da"
+  },
+  {
+    "word": "手指",
+    "pinyin": "shou zhi"
+  },
+  {
+    "word": "屏幕",
+    "pinyin": "ping mu"
+  },
+  {
+    "word": "手机",
+    "pinyin": "shou ji"
+  },
+  {
+    "word": "软件",
+    "pinyin": "ruan jian"
+  },
+  {
+    "word": "硬件",
+    "pinyin": "ying jian"
+  },
+  {
+    "word": "系统",
+    "pinyin": "xi tong"
+  },
+  {
+    "word": "文件",
+    "pinyin": "wen jian"
+  },
+  {
+    "word": "目录",
+    "pinyin": "mu lu"
+  },
+  {
+    "word": "路径",
+    "pinyin": "lu jing"
+  },
+  {
+    "word": "链接",
+    "pinyin": "lian jie"
+  },
+  {
+    "word": "按钮",
+    "pinyin": "an niu"
+  },
+  {
+    "word": "页面",
+    "pinyin": "ye mian"
+  },
+  {
+    "word": "样式",
+    "pinyin": "yang shi"
+  },
+  {
+    "word": "布局",
+    "pinyin": "bu ju"
+  },
+  {
+    "word": "动画",
+    "pinyin": "dong hua"
+  },
+  {
+    "word": "图标",
+    "pinyin": "tu biao"
+  },
+  {
+    "word": "字体",
+    "pinyin": "zi ti"
+  },
+  {
+    "word": "颜色",
+    "pinyin": "yan se"
+  },
+  {
+    "word": "分辨率",
+    "pinyin": "fen bian lv"
+  },
+  {
+    "word": "像素",
+    "pinyin": "xiang su"
+  },
+  {
+    "word": "编码",
+    "pinyin": "bian ma"
+  },
+  {
+    "word": "解码",
+    "pinyin": "jie ma"
+  },
+  {
+    "word": "压缩",
+    "pinyin": "ya suo"
+  },
+  {
+    "word": "解压",
+    "pinyin": "jie ya"
+  },
+  {
+    "word": "备份",
+    "pinyin": "bei fen"
+  },
+  {
+    "word": "恢复",
+    "pinyin": "hui fu"
+  },
+  {
+    "word": "迁移",
+    "pinyin": "qian yi"
+  },
+  {
+    "word": "同步",
+    "pinyin": "tong bu"
+  },
+  {
+    "word": "离线",
+    "pinyin": "li xian"
+  },
+  {
+    "word": "在线",
+    "pinyin": "zai xian"
+  },
+  {
+    "word": "虚拟机",
+    "pinyin": "xu ni ji"
+  },
+  {
+    "word": "网关",
+    "pinyin": "wang guan"
+  },
+  {
+    "word": "路由",
+    "pinyin": "lu you"
+  },
+  {
+    "word": "带宽",
+    "pinyin": "dai kuan"
+  },
+  {
+    "word": "流量",
+    "pinyin": "liu liang"
+  },
+  {
+    "word": "防火墙",
+    "pinyin": "fang huo qiang"
+  },
+  {
+    "word": "证书",
+    "pinyin": "zheng shu"
+  },
+  {
+    "word": "密钥",
+    "pinyin": "mi yao"
+  },
+  {
+    "word": "令牌",
+    "pinyin": "ling pai"
+  },
+  {
+    "word": "会话",
+    "pinyin": "hui hua"
+  },
+  {
+    "word": "账号",
+    "pinyin": "zhang hao"
+  },
+  {
+    "word": "昵称",
+    "pinyin": "ni cheng"
+  },
+  {
+    "word": "头像",
+    "pinyin": "tou xiang"
+  },
+  {
+    "word": "消息",
+    "pinyin": "xiao xi"
+  },
+  {
+    "word": "通知",
+    "pinyin": "tong zhi"
+  },
+  {
+    "word": "评论",
+    "pinyin": "ping lun"
+  },
+  {
+    "word": "搜索",
+    "pinyin": "suo suo"
+  },
+  {
+    "word": "推荐",
+    "pinyin": "tui jian"
+  },
+  {
+    "word": "广告",
+    "pinyin": "guang gao"
+  },
+  {
+    "word": "订单",
+    "pinyin": "ding dan"
+  },
+  {
+    "word": "支付",
+    "pinyin": "zhi fu"
+  },
+  {
+    "word": "购物车",
+    "pinyin": "gou wu che"
+  },
+  {
+    "word": "物流",
+    "pinyin": "wu liu"
+  },
+  {
+    "word": "客服",
+    "pinyin": "ke fu"
+  },
+  {
+    "word": "准确率",
+    "pinyin": "zhun que lv"
+  }
+]
